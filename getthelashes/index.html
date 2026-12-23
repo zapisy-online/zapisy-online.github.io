@@ -1,0 +1,111 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com https://hook.eu1.make.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Zapisy – Getthelashes.bytala9</title><meta property="og:title" content="✨ Zapisy – Getthelashes.bytala9"><meta property="og:description" content="Wybierz zabieg i wolny termin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Pinyon+Script&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#e6e6e6;--soft:#f3f3f3;--pink:#d9468b;--btn:#111;--btnink:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0c0c;--ink:#f4f4f4;--mute:#a3a3a3;--line:#2a2a2a;--soft:#1a1a1a;--pink:#ff7ab6;--btn:#f4f4f4;--btnink:#111}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:520px;margin:0 auto;padding:24px max(5vw,16px) 48px}
+header{text-align:center;padding:28px 0 8px}
+h1{font:400 clamp(46px,14vw,72px)/1 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0;text-transform:uppercase}
+.sig{font:400 clamp(26px,7.5vw,36px)/1 "Pinyon Script",cursive;margin-top:-14px;display:block}
+.sub{color:var(--mute);margin:14px 0 0;font-size:15px}
+.steps{display:flex;gap:6px;justify-content:center;margin:22px 0 26px}
+.steps i{width:34px;height:4px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--ink)}
+h2{font:400 26px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px;letter-spacing:.01em}
+.svc{display:block;width:100%;text-align:left;background:var(--soft);border:1.5px solid transparent;border-radius:16px;padding:18px 20px;margin:0 0 12px;color:var(--ink);font:inherit;cursor:pointer}
+.svc b{display:block;font-size:19px;font-weight:600}.svc span{color:var(--mute);font-size:15px}
+.svc:hover,.svc:focus-visible{border-color:var(--ink);outline:none}
+.tag{display:inline-block;margin-left:6px;font-size:12px;color:var(--pink);border:1px solid var(--pink);border-radius:20px;padding:1px 8px;vertical-align:2px}
+.chosen{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 16px;margin:0 0 20px;font-size:15px}
+.chosen button,.back{background:none;border:0;color:var(--mute);font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0}
+.day{border-top:1px solid var(--line);padding:16px 0 6px}
+.day h3{margin:0 0 10px;font-size:16px;font-weight:600}.day h3 small{color:var(--mute);font-weight:400}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{min-width:72px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px Inter,sans-serif;cursor:pointer}
+.slot:hover,.slot:focus-visible{border-color:var(--ink);outline:none}
+.full{color:var(--mute);font-size:15px;padding:4px 0 10px}
+.sold{text-align:center;background:var(--soft);border-radius:18px;padding:28px 20px}
+label{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}label small{color:var(--mute);font-weight:400}
+input,textarea{width:100%;font:16px Inter,sans-serif;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.info{border-left:3px solid var(--pink);padding:8px 12px;margin:16px 0 0;font-size:15px}
+.main{display:block;width:100%;height:54px;margin-top:22px;border:0;border-radius:14px;background:var(--btn);color:var(--btnink);font:600 17px Inter,sans-serif;cursor:pointer}
+.main:disabled{opacity:.6}
+.main:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.done{text-align:center;padding:10px 0}.done .sig{margin:0 0 8px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.load{text-align:center;color:var(--mute);padding:30px 0}
+.err{color:var(--pink);font-size:14px;margin:6px 0 0;min-height:1em}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:36px}
+footer a{color:inherit}
+@media(prefers-reduced-motion:no-preference){#app>*{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style></head><body>
+<div class="wrap">
+<header><h1>Zapisy</h1><span class="sig">Getthelashes.bytala9</span><p class="sub">Wybierz zabieg i wolny termin. Potwierdzę go SMS-em ✨</p></header>
+<div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+<main id="app"></main>
+<footer>Masz pytanie? Napisz na Instagramie <a href="https://instagram.com/getthelashes.bytala9">@getthelashes.bytala9</a></footer>
+</div>
+<script>
+(function(){
+var DAYS=['2027-01-03','2027-01-06','2027-01-12','2027-01-13','2027-01-16','2027-01-17','2027-01-21'],FROM=660,TO=1200;
+var SV=[{n:'Uzupełnienie',m:75},{n:'Zdjęcie rzęs',m:15},{n:'Nowe założenie',m:120,z:1}];
+var DN=['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'],MN=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+var HOOK='https://hook.eu1.make.com/4668sbd2ji2vyfk7354xts9wx5pdangd',DATA='https://api.github.com/repos/zapisy-online/zapisy-online.github.io/contents/getthelashes/terminy.json';
+var BL=[],READY=false,FAIL=false;
+function load(T){BL=[];var bs=(T.bs||'').split(','),be=(T.be||'').split(','),now=Date.now();
+ for(var i=0;i<bs.length;i++){if(bs[i]&&be[i])BL.push([+new Date(bs[i]),+new Date(be[i])])}
+ (T.h||[]).forEach(function(x){if(x[0]&&x[1]&&(!x[2]||+new Date(x[2])>now))BL.push([+new Date(x[0]),+new Date(x[1])])});READY=true}
+function getData(){return fetch(DATA+'?t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+ .catch(function(){return fetch('terminy.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})})}
+getData().then(function(T){load(T);if(S.step===1)render()}).catch(function(){FAIL=true;if(S.step===1)render()});
+var app=document.getElementById('app'),S={step:0,svc:null,si:0,day:null,time:null,name:''};
+function e(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function p2(n){return(n<10?'0':'')+n}
+function mm(t){var a=t.split(':');return +a[0]*60+ +a[1]}
+function hm(m){return p2(Math.floor(m/60))+':'+p2(m%60)}
+function dt(d){var a=d.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function lbl(d){var x=dt(d);return DN[x.getDay()]+' '+x.getDate()+' '+MN[x.getMonth()]}
+function free(d,len){var out=[],base=+dt(d),now=Date.now()+3600000;
+ for(var m=FROM;m<=TO;m+=30){var s=base+m*60000,f=s+len*60000;if(s<now)continue;
+  if(BL.some(function(b){return s<b[1]&&f>b[0]}))continue;out.push(hm(m))}return out}
+function steps(){var a=document.querySelectorAll('#steps i');for(var k=0;k<a.length;k++)a[k].className=k<=S.step?'on':''}
+function go(n){S.step=n;render();window.scrollTo(0,0)}
+function render(){steps();
+ if(S.step===0){app.innerHTML='<h2>Wybierz zabieg</h2>'+SV.map(function(s,i){return '<button class="svc" data-i="'+i+'"><b>'+s.n+(s.z?'<span class="tag">zadatek 30 zł</span>':'')+'</b><span>'+s.m+' min</span></button>'}).join('');
+  app.querySelectorAll('.svc').forEach(function(b){b.onclick=function(){S.si=+b.dataset.i;S.svc=SV[S.si];go(1)}})}
+ else if(S.step===1&&!READY){app.innerHTML='<div class="chosen"><span><b>'+S.svc.n+'</b> · '+S.svc.m+' min</span><button id="chg">zmień</button></div>'+(FAIL?'<div class="sold"><h2>Ups!</h2><p>Nie udało się wczytać terminów. Odśwież stronę albo napisz na Instagramie.</p></div>':'<div class="load">Wczytuję wolne terminy…</div>');document.getElementById('chg').onclick=function(){go(0)}}
+ else if(S.step===1){var len=S.svc.m,days=DAYS.map(function(d){return{d:d,t:free(d,len)}}).filter(function(x){return dt(x.d)>=new Date(new Date().setHours(0,0,0,0))}),any=days.some(function(x){return x.t.length});
+  app.innerHTML='<div class="chosen"><span><b>'+S.svc.n+'</b> · '+S.svc.m+' min</span><button id="chg">zmień</button></div><h2>Wybierz termin</h2>'+
+  (any?days.map(function(x){return '<div class="day"><h3>'+lbl(x.d)+' <small>'+(x.t.length?'· wolne: '+x.t.length:'')+'</small></h3>'+(x.t.length?'<div class="slots">'+x.t.map(function(t){return '<button class="slot" data-d="'+x.d+'" data-t="'+t+'">'+t+'</button>'}).join('')+'</div>':'<div class="full">Brak wolnych terminów</div>')+'</div>'}).join('')
+  :'<div class="sold"><h2>Brak wolnych terminów</h2><p>Wszystkie terminy są już zajęte. Napisz na Instagramie, a dam znać, gdy coś się zwolni.</p></div>');
+  document.getElementById('chg').onclick=function(){go(0)};
+  app.querySelectorAll('.slot').forEach(function(b){b.onclick=function(){S.day=b.dataset.d;S.time=b.dataset.t;go(2)}})}
+ else if(S.step===2){app.innerHTML='<div class="chosen"><span><b>'+S.svc.n+'</b><br>'+lbl(S.day)+', godz. '+S.time+'</span><button id="chg">zmień</button></div><h2>Twoje dane</h2>'+
+  '<form id="f" novalidate><label for="fn">Imię</label><input id="fn" autocomplete="given-name" maxlength="40" required>'+
+  '<label for="ft">Telefon</label><input id="ft" type="tel" inputmode="tel" autocomplete="tel" placeholder="np. 555 123 456" required>'+
+  '<label for="fu">Ulubiony efekt / uwagi <small>(opcjonalnie)</small></label><textarea id="fu" maxlength="300"></textarea>'+
+  '<div class="hp" aria-hidden="true"><label for="fw">Strona www</label><input id="fw" tabindex="-1" autocomplete="off"></div>'+
+  '<p class="note">Nie wpisuj informacji o zdrowiu ani alergiach – omówimy je na miejscu.</p>'+
+  (S.svc.z?'<p class="info">Przy nowym założeniu obowiązuje zadatek 30 zł. Numer BLIK dostaniesz w SMS-ie z potwierdzeniem.</p>':'')+
+  '<p class="err" id="er"></p><button class="main" id="sb" type="submit">Wyślij prośbę o termin</button></form>';
+  document.getElementById('chg').onclick=function(){go(1)};
+  document.getElementById('f').onsubmit=function(ev){ev.preventDefault();
+   var n=document.getElementById('fn').value.trim(),t=document.getElementById('ft').value.replace(/\D/g,''),u=document.getElementById('fu').value.trim(),er=document.getElementById('er'),sb=document.getElementById('sb');
+   if(!n){er.textContent='Wpisz imię.';return}
+   if(t.length===9)t='48'+t;if(t.length!==11||t.indexOf('48')!==0){er.textContent='Wpisz poprawny numer telefonu (9 cyfr).';return}
+   S.name=n;er.textContent='';sb.disabled=true;sb.textContent='Wysyłanie…';
+   var hp=document.getElementById('fw').value,q=HOOK+'?a=rezok&b=rzesy&u='+S.si+'&s='+encodeURIComponent(S.day+' '+S.time)+'&i='+encodeURIComponent(n)+'&p='+encodeURIComponent('+'+t)+'&n='+encodeURIComponent(u)+(hp?'&w=1':'');
+   fetch(q).then(function(r){return r.json()}).then(function(j){if(j.ok){var s0=+dt(S.day)+mm(S.time)*60000;BL.push([s0,s0+S.svc.m*60000]);go(3)}else if(j.dup){sb.disabled=false;sb.textContent='Wyślij prośbę o termin';er.textContent='Masz już jedną prośbę czekającą na potwierdzenie. Poczekaj na SMS albo napisz na Instagramie.'}else{S.step=1;steps();app.innerHTML='<div class="sold"><h2>Ups!</h2><p>Ten termin właśnie się zajął. Wybierz inną godzinę.</p><button class="main" id="rl">Pokaż wolne terminy</button></div>';document.getElementById('rl').onclick=function(){READY=false;FAIL=false;go(1);getData().then(function(T){load(T);render()}).catch(function(){FAIL=true;render()})}}})
+   .catch(function(){sb.disabled=false;sb.textContent='Wyślij prośbę o termin';er.textContent='Nie udało się wysłać. Spróbuj jeszcze raz albo napisz na Instagramie.'})}}
+ else{app.innerHTML='<div class="done"><span class="sig">Dziękuję, '+e(S.name)+'!</span><h2>Prośba wysłana</h2><p>'+e(S.svc.n)+'<br><b>'+lbl(S.day)+', godz. '+S.time+'</b></p><p class="sub">Potwierdzę termin SMS-em. Do tego czasu ta godzina jest zarezerwowana dla Ciebie.</p><button class="back" id="again">Umów kolejną wizytę</button></div>';document.getElementById('again').onclick=function(){S.svc=null;go(0)}}
+}
+render();
+})();
+</script></body></html>
